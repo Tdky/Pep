@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPVB MT 2027 &amp; PepsiCo — Ngân Hàng Đề Ôn Tập Song Ngữ Anh – Việt</title>
+<style>
+  :root {
+    --bg: #f4f6fa;
+    --card: #ffffff;
+    --primary: #004b93;
+    --primary-dark: #003366;
+    --accent: #e32934;
+    --text: #1c2434;
+    --muted: #5a6577;
+    --border: #dce3ee;
+    --vi-bg: #f0f6fc;
+    --en-bg: #f8f9fb;
+    --ans-bg: #eaf8f0;
+    --ans-border: #2a9d63;
+    --warn-bg: #fff8eb;
+    --warn-border: #d9822b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    padding-bottom: 60px;
+  }
+  header {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 70%, #0a6dc2 100%);
+    color: #fff;
+    padding: 28px 20px 24px;
+    border-bottom: 4px solid var(--accent);
+  }
+  .container { max-width: 1120px; margin: 0 auto; padding: 0 18px; }
+  header h1 { font-size: 1.65rem; margin-bottom: 6px; font-weight: 800; letter-spacing: -0.01em; }
+  header p { opacity: 0.92; font-size: 0.96rem; max-width: 820px; }
+  .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .badge {
+    background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 600;
+  }
+  .overview-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px; margin: 22px 0;
+  }
+  .stat-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 16px 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .stat-card h3 { color: var(--primary); font-size: 0.95rem; margin-bottom: 6px; }
+  .stat-card .big { font-size: 1.25rem; font-weight: 800; color: var(--text); margin-bottom: 4px; }
+  .stat-card p { font-size: 0.86rem; color: var(--muted); }
+  .section-box {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 18px 20px; margin-bottom: 20px;
+  }
+  .section-box h2 { font-size: 1.15rem; color: var(--primary-dark); margin-bottom: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.87rem; margin: 10px 0; }
+  th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #eef3f9; color: var(--primary-dark); font-weight: 700; }
+  .table-wrap { overflow-x: auto; }
+  .controls {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(244,246,250,0.96); backdrop-filter: blur(6px);
+    padding: 12px 0; border-bottom: 1px solid var(--border); margin-bottom: 18px;
+  }
+  .controls-inner { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+  .filter-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .filter-group select, .filter-group input, .btn {
+    padding: 7px 11px; border: 1px solid var(--border); border-radius: 7px;
+    background: #fff; font-size: 0.85rem; color: var(--text);
+  }
+  .filter-group input { min-width: 170px; }
+  .btn { cursor: pointer; font-weight: 600; transition: 0.15s; }
+  .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .btn-primary:hover { background: var(--primary-dark); }
+  .btn-outline:hover { background: #eef3f9; }
+  .timer-box {
+    display: flex; align-items: center; gap: 6px; background: #fff;
+    border: 1px solid var(--border); padding: 4px 10px; border-radius: 8px; font-size: 0.86rem;
+  }
+  #timerDisplay { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 800; font-size: 1rem; min-width: 52px; text-align: center; color: var(--primary-dark); }
+  #timerDisplay.warn { color: var(--accent); }
+  .count-banner { font-size: 0.86rem; color: var(--muted); margin-bottom: 12px; font-weight: 600; }
+  .q-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 18px 20px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+  }
+  .q-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-size: 0.74rem; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+    text-transform: uppercase; letter-spacing: 0.02em;
+  }
+  .tag-round { background: #e6f0fa; color: var(--primary-dark); }
+  .tag-lang { background: #fdecef; color: #a11a26; }
+  .tag-src { background: #f0f2f5; color: var(--muted); font-weight: 600; text-transform: none; }
+  .bilingual {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 10px;
+  }
+  @media (max-width: 760px) { .bilingual { grid-template-columns: 1fr; } }
+  .col-en { background: var(--en-bg); border-left: 3px solid var(--primary); padding: 10px 12px; border-radius: 6px; font-size: 0.91rem; }
+  .col-vi { background: var(--vi-bg); border-left: 3px solid var(--accent); padding: 10px 12px; border-radius: 6px; font-size: 0.91rem; }
+  .lang-label { font-size: 0.72rem; font-weight: 800; color: var(--muted); text-transform: uppercase; margin-bottom: 4px; letter-spacing: 0.04em; }
+  .orig-box {
+    background: #fafafa; border: 1px dashed #cfd6e2; padding: 8px 11px;
+    border-radius: 6px; font-size: 0.85rem; color: #364152; margin-bottom: 10px;
+  }
+  .ans-toggle {
+    background: #fff; border: 1px solid var(--primary); color: var(--primary);
+    padding: 5px 12px; border-radius: 6px; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+  }
+  .ans-toggle:hover { background: var(--primary); color: #fff; }
+  .ans-panel {
+    display: none; margin-top: 10px; background: var(--ans-bg);
+    border-left: 4px solid var(--ans-border); padding: 10px 14px; border-radius: 6px; font-size: 0.89rem;
+  }
+  .ans-panel.show { display: block; }
+  .note-box {
+    background: var(--warn-bg); border-left: 4px solid var(--warn-border);
+    padding: 10px 14px; border-radius: 6px; font-size: 0.86rem; margin-top: 10px;
+  }
+  .options-list { margin: 6px 0 0 18px; font-size: 0.89rem; }
+  .options-list li { margin-bottom: 3px; }
+  a { color: var(--primary); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .src-link { font-size: 0.78rem; color: var(--muted); }
+  @media print {
+    .controls, .ans-toggle { display: none !important; }
+    .ans-panel { display: block !important; }
+    body { background: #fff; }
+    .q-card { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>SPVB MT 2027 &amp; PepsiCo — Ngân Hàng Đề Ôn Tập Song Ngữ Anh – Việt</h1>
+    <p>Tổng hợp đa ngôn ngữ (Anh, Việt, Tây Ban Nha, Pháp, Bồ Đào Nha, Đức, Trung, Nhật, Hàn, Indonesia, Thái) bám sát cấu trúc đề <strong>Suntory PepsiCo Vietnam Beverage Management Trainee 2027</strong> trên nền tảng <strong>tesTalents (VCO Group)</strong>.</p>
+    <div class="badge-row">
+      <span class="badge">52+ Câu hỏi &amp; Bộ đề mẫu có đáp án</span>
+      <span class="badge">10+ Ngôn ngữ nguồn</span>
+      <span class="badge">Song ngữ EN – VI đầy đủ</span>
+      <span class="badge">Bấm giờ luyện tốc độ 45s / 60s</span>
+      <span class="badge">Có thể in PDF (Ctrl+P)</span>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <div class="overview-grid">
+    <div class="stat-card">
+      <h3>Round 1 — Verbal &amp; Logical</h3>
+      <div class="big">20 câu / 15 phút</div>
+      <p>10 Verbal + 10 Logical (~<strong>45 giây/câu</strong>). Dạng chủ đạo: Đọc hiểu tìm ý chính (crux), True/False/Cannot Say, từ đồng nghĩa theo ngữ cảnh, quy luật dãy hình/số, tam đoạn luận &amp; sắp xếp thứ tự.</p>
+    </div>
+    <div class="stat-card">
+      <h3>Round 2 — Numerical &amp; DI</h3>
+      <div class="big">15 câu / 15 phút</div>
+      <p>10 Numerical + 5 Data Interpretation (~<strong>60 giây/câu</strong>). Tỷ lệ phần trăm, tăng trưởng kép, phần trăm ngược, tỷ giá FX, tỷ trọng bảng biểu, trung bình có trọng số &amp; bẫy đơn vị.</p>
+    </div>
+    <div class="stat-card">
+      <h3>Round 3 — Forced Choice</h3>
+      <div class="big">25 nhóm × 4 ý / 30 phút</div>
+      <p>100 phát biểu, <strong>không tính điểm</strong> (~72 giây/nhóm). Chọn <strong>Most like you</strong> &amp; <strong>Least like you</strong>. Mục tiêu: đo lường tính nhất quán và mức độ phù hợp <em>The PepsiCo Way</em>.</p>
+    </div>
+  </div>
+
+  <div class="section-box">
+    <h2>So Sánh Cấu Trúc Đề &amp; Lưu Ý Từ Thí Sinh Quốc Tế</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Khu vực / Chương trình</th>
+            <th>Nền tảng / Dạng đề</th>
+            <th>Cấu trúc &amp; Thời gian</th>
+            <th>Ngưỡng đậu / Bẫy phổ biến</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Việt Nam — SPVB MT 2027</strong><br><span class="src-link">(Từ ảnh chụp bạn gửi)</span></td>
+            <td><code>apply.testalents.com</code><br>(VCO Group — V-Test; khách hàng 5 mùa 2022–2026)</td>
+            <td>R1: 20 câu / 15′<br>R2: 15 câu / 15′<br>R3: 25 nhóm / 30′ (Tổng 60′)</td>
+            <td>Ghi hình/chia sẻ màn hình. Câu <em>boiling frog</em> trong ảnh trùng khớp dạng <strong>AssessmentDay Verbal Test 8 (Q14)</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>Trung Quốc — PepsiCo MT</strong><br><span class="src-link"><a href="https://www.toutiao.com/w/1876700027424010/" target="_blank">Toutiao 09/2026</a></span></td>
+            <td>Online proctored (1 camera)</td>
+            <td>IQ: 22 câu / 44′; Tính cách: Forced-choice; Tự luận: 2 câu ~500 chữ / 20′</td>
+            <td>Phần IQ khó hơn 行测 thông thường; dễ thiếu giờ ở câu tự luận thứ 2 (tốc độ gõ).</td>
+          </tr>
+          <tr>
+            <td><strong>Nhật Bản — Suntory Holdings</strong><br><span class="src-link"><a href="https://noahs-ark.co.jp/suntory-test/" target="_blank">Noah's Ark</a></span></td>
+            <td>Tamatebako (玉手箱 — SHL Japan) / SPI</td>
+            <td>Ngôn ngữ: 32 câu / 15′ (~28s/câu); Biểu đồ: 29 câu / 15′ (~31s/câu); Tính cách: 68 câu</td>
+            <td>Ước tính border <strong>60–70%</strong>. Khuyên dùng máy tính cầm tay có phím <code>M+/MR</code>. Bẫy đổi đơn vị (千円 / 万円 / 百万円) &amp; cột dữ liệu gây nhiễu.</td>
+          </tr>
+          <tr>
+            <td><strong>Hàn Quốc — Doanh nghiệp lớn</strong><br><span class="src-link"><a href="https://community.linkareer.com/employment_data/4944562" target="_blank">Linkareer</a> · <a href="https://career.doosan.com/front/layerpop/dcat2.jsp" target="_blank">DCAT</a></span></td>
+            <td>L-TAB / GSAT / DCAT</td>
+            <td>~30 câu / 30′ mỗi phần tư duy; Tính cách 4 chọn 2 (gần nhất / xa nhất)</td>
+            <td>Đòi hỏi ước lượng nhanh tỷ lệ mà không cần máy tính; có thang đo phát hiện mâu thuẫn tính cách.</td>
+          </tr>
+          <tr>
+            <td><strong>Toàn cầu — PepsiCo</strong><br><span class="src-link"><a href="https://www.practiceaptitudetests.com/top-employer-profiles/pepsico-assessments/" target="_blank">PracticeAptitudeTests</a> · <a href="https://www.wonderlictestprep.com/pepsico-assessment-test-and-wonderlic-aptitude" target="_blank">WonderlicTestPrep</a></span></td>
+            <td>SHL-style, PepHire (một số vị trí) &amp; SJT</td>
+            <td>SJT mẫu: 10 tình huống / 13′ (Most/Least effective); PepHire: 90–150′</td>
+            <td>Nền tảng thay đổi theo vùng/khối thi. Luôn kiểm tra email mời thi để biết nhà cung cấp chính thức.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note-box">
+      <strong>Lưu ý về bản quyền &amp; nguồn gốc:</strong> Các đề thi nội bộ chính thức của PepsiCo / SHL / tesTalents không được công khai toàn văn. Với các nguồn có bản quyền (như bộ PDF AssessmentDay), tài liệu này chỉ tóm tắt cấu trúc, câu hỏi xuất hiện trong ảnh bạn gửi và đường dẫn gốc; toàn bộ các câu hỏi còn lại được trích xuất từ nguồn luyện tập mở và đề thi thử công khai, kèm nhãn ngôn ngữ và phân biệt rõ <em>đáp án theo nguồn</em> vs <em>đáp án suy luận/tính toán</em>.
+    </div>
+  </div>
+
+  <!-- CONTROLS -->
+  <div class="controls">
+    <div class="controls-inner">
+      <div class="filter-group">
+        <select id="roundFilter" onchange="renderCards()">
+          <option value="ALL">Tất cả vòng thi</option>
+          <option value="Verbal">Round 1 — Verbal Reasoning</option>
+          <option value="Logical">Round 1 — Logical Reasoning</option>
+          <option value="Numerical">Round 2 — Numerical &amp; DI</option>
+          <option value="Forced">Round 3 — Forced Choice &amp; SJT</option>
+        </select>
+        <select id="langFilter" onchange="renderCards()">
+          <option value="ALL">Tất cả ngôn ngữ nguồn</option>
+          <option value="EN">EN — Tiếng Anh</option>
+          <option value="ES">ES — Tiếng Tây Ban Nha</option>
+          <option value="FR">FR — Tiếng Pháp</option>
+          <option value="PT">PT — Tiếng Bồ Đào Nha</option>
+          <option value="DE">DE — Tiếng Đức</option>
+          <option value="ZH">ZH — Tiếng Trung</option>
+          <option value="JA">JA — Tiếng Nhật</option>
+          <option value="KO">KO — Tiếng Hàn</option>
+          <option value="ID">ID — Tiếng Indonesia</option>
+          <option value="TH">TH — Tiếng Thái</option>
+        </select>
+        <input type="text" id="searchInput" placeholder="Tìm từ khóa..." oninput="renderCards()">
+        <button class="btn btn-outline" onclick="toggleAllAnswers(true)">Hiện tất cả đáp án</button>
+        <button class="btn btn-outline" onclick="toggleAllAnswers(false)">Ẩn tất cả</button>
+      </div>
+      <div class="timer-box">
+        <span id="timerDisplay">00:45</span>
+        <button class="btn btn-primary" onclick="startTimer(45)">45s</button>
+        <button class="btn btn-primary" onclick="startTimer(60)">60s</button>
+        <button class="btn btn-outline" onclick="stopTimer()">Dừng</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="count-banner" id="countBanner"></div>
+  <div id="cardsContainer"></div>
+
+  <div class="section-box" style="margin-top:24px;">
+    <h2>Các Nhóm Đề SPVB MT 2023 Mock Test (Studocu FTU) Cần Xem Bổ Sung Trực Tiếp</h2>
+    <p style="font-size:0.89rem; color:var(--muted); margin-bottom:8px;">Những bộ câu hỏi dưới đây xuất hiện trong <a href="https://www.studocu.vn/vn/document/truong-dai-hoc-ngoai-thuong/marketing-in-international-business/mock-test-suntory-pepsico-vietnam-beverage-management-trainee-2023/139206815" target="_blank">Mock Test SPVB MT 2023 (Studocu Vietnam)</a> nhưng cần mở trực tiếp để xem biểu đồ/hình vẽ gốc:</p>
+    <ul style="margin-left:20px; font-size:0.88rem;">
+      <li><strong>Verbal:</strong> Chim &amp; khủng long (thuyết tiến hóa bay), mèo hoang vs mèo lạc (đa dạng sinh học đảo), ngụ ngôn cửa sổ vỡ (Broken Window fallacy), băng thông internet &amp; net neutrality, dự án IT chậm tiến độ (XSoft), CSR, thực phẩm bổ sung Anh, và tình huống cạnh tranh FMCG (YoGo vs DairyFree).</li>
+      <li><strong>Logical (Hình vẽ):</strong> Quy luật chuỗi hình hộp tiếp theo, ô trống trong ma trận và phân loại Set A / Set B / Neither (chiếm 20 điểm).</li>
+      <li><strong>Numerical &amp; DI (7 dạng bảng kinh điển):</strong> Ngoại khóa trường Mounthill vs Dornwood (chuyển môn, TB giá, tăng 15%, trợ cấp 20%), Doanh thu Online vs In-store (4 chuỗi), CPC quảng cáo Google/Facebook/Yahoo &amp; FX, Thất nghiệp 4 thành phố (London/Cardiff/Glasgow/Blackpool), Nhân sự Audit/Consulting/HR/Tax chia theo giới tính, Quỹ Paraman $857m, và Trọng tải tàu Nhật – Đức 2022–2023.</li>
+    </ul>
+  </div>
+
+</main>
+
+<script>
+const QUESTIONS = [
+  // ==================== ROUND 1: VERBAL ====================
+  {
+    id: "V01", round: "Verbal", lang: "EN", tag: "Screenshot SPVB MT 2027",
+    srcText: "Ảnh đính kèm (apply.testalents.com) / AssessmentDay Test 8 Q14",
+    srcUrl: "https://www.scribd.com/document/1059287159/VerbalComprehensionTest8-Questions",
+    orig: "",
+    en: `<strong>[SPVB MT 2027 Screenshot — Summary of Passage &amp; Question]</strong><br>The passage explains the "boiling frog" anecdote (a frog jumps out of boiling water but stays if water heats gradually) as a metaphor for failing to notice gradual threats. The second paragraph discusses the debate over using this story because it is inaccurate about real frog behavior: some say it is useful as a metaphor if clarified as fiction, while others compare it to the ostrich-head-in-sand metaphor.<br><br><strong>Q:</strong> Based on the information in the passage only, which one of the following best portrays the crux of the second paragraph?<ol class="options-list" type="A"><li>The boiling frog metaphor, although useful, should be contextualised</li><li>Metaphors should be taken seriously</li><li>Boiling frogs are similar to ostriches with their heads in the sand</li><li>The boiling frog metaphor is not accurate in a literal sense</li></ol>`,
+    vi: `<strong>[Ảnh chụp SPVB MT 2027 — Tóm tắt đoạn văn &amp; Câu hỏi]</strong><br>Đoạn 1 giải thích giai thoại "con ếch luộc" (ếch nhảy ra nếu gặp nước sôi ngay, nhưng bị luộc chết nếu nước nóng dần) như phép ẩn dụ cho việc chậm nhận ra rủi ro. Đoạn 2 nêu tranh luận về việc dùng câu chuyện này vì nó sai với hành vi thật của ếch: một số cho rằng vẫn hữu ích khi làm ẩn dụ nhưng cần nói rõ thực tế không xảy ra; người khác so sánh nó với ẩn dụ đà điểu vùi đầu xuống cát.<br><br><strong>Câu hỏi:</strong> Chỉ dựa vào thông tin trong đoạn văn, ý nào mô tả đúng nhất <em>trọng tâm (crux)</em> của đoạn 2?<ol class="options-list" type="A"><li>Ẩn dụ con ếch luộc, dù hữu ích, vẫn cần được đặt trong đúng bối cảnh</li><li>Các phép ẩn dụ nên được nhìn nhận nghiêm túc</li><li>Ếch luộc giống đà điểu vùi đầu xuống cát</li><li>Ẩn dụ con ếch luộc không chính xác theo nghĩa đen</li></ol>`,
+    ans: `<strong>Đáp án suy luận: A</strong> (không có answer key chính thức trong PDF).<br><em>Giải thích:</em> Đoạn 2 không chỉ nói câu chuyện "sai theo nghĩa đen" (bẫy D — quá hẹp), cũng không chỉ nhắc lại câu cuối về đà điểu (bẫy B). Trọng tâm bao trùm cả tranh luận là: <strong>hữu ích như ẩn dụ nhưng cần làm rõ ngữ cảnh thực tế</strong>.`
+  },
+  {
+    id: "V02", round: "Verbal", lang: "EN", tag: "True / False / Cannot Say",
+    srcText: "GraduatesFirst (PepsiCo Verbal Test)",
+    srcUrl: "https://www.graduatesfirst.com/pepsico-verbal-test",
+    orig: "",
+    en: `<strong>Passage:</strong> "More needs to be done to capitalise on the power of the peer-to-peer networks that many music downloaders still use. A recent study found that regular downloaders of unlicensed music spent an average of £5.52 a month on legal digital music. This compares to just £1.27 spent by other music fans. The research clearly shows that music fans who break piracy laws are highly valuable customers. It also suggests that they are eager to adopt legitimate music services in the future. One researcher pointed out that 'There's a myth that all illegal downloaders are mercenaries hell-bent on breaking the law in pursuit of free music.' In reality hardcore fans 'are extremely enthusiastic' about paid-for services, as long as they are suitably compelling, he said."<br><br><strong>Statement 1:</strong> Most music fans spend over £5 a month on legal digital music.`,
+    vi: `<strong>Đoạn văn:</strong> Một nghiên cứu gần đây cho thấy người thường xuyên tải nhạc lậu chi trung bình £5.52/tháng cho nhạc số hợp pháp, so với chỉ £1.27 của các fan âm nhạc khác. Nghiên cứu cho thấy nhóm vi phạm bản quyền là khách hàng rất giá trị và sẵn sàng dùng dịch vụ hợp pháp trong tương lai nếu đủ hấp dẫn.<br><br><strong>Phát biểu 1:</strong> Đa số (most) người yêu nhạc chi hơn £5/tháng cho nhạc số hợp pháp. (Chọn: True / False / Cannot Say)`,
+    ans: `<strong>Đáp án: Cannot Say</strong> (Không thể kết luận).<br><em>Giải thích:</em> Bài chỉ nói trung bình người tải nhạc lậu chi £5.52/tháng, nhưng <strong>không cho biết</strong> nhóm này chiếm bao nhiêu % tổng số người yêu nhạc (có thể ít hơn 50%).`
+  },
+  {
+    id: "V03", round: "Verbal", lang: "EN", tag: "True / False / Cannot Say",
+    srcText: "GraduatesFirst (PepsiCo Verbal Test)",
+    srcUrl: "https://www.graduatesfirst.com/pepsico-verbal-test",
+    orig: "",
+    en: `<em>(Same passage as V02)</em><br><strong>Statement 2:</strong> Law breakers spend more on music than law abiders.<br><strong>Statement 3:</strong> People who download unlicensed music tend not to buy legal digital music.<br><strong>Statement 4:</strong> The most valuable customers are those who do not break the piracy laws.<br><strong>Statement 5:</strong> The biggest music fans are happy to pay for the music they enjoy.`,
+    vi: `<em>(Cùng đoạn văn V02)</em><br><strong>Phát biểu 2:</strong> Người vi phạm bản quyền chi nhiều tiền cho nhạc hơn người tuân thủ.<br><strong>Phát biểu 3:</strong> Người tải nhạc không phép có xu hướng không mua nhạc số hợp pháp.<br><strong>Phát biểu 4:</strong> Khách hàng giá trị nhất là những người không vi phạm luật bản quyền.<br><strong>Phát biểu 5:</strong> Những fan âm nhạc nhiệt thành nhất sẵn sàng trả tiền cho âm nhạc họ thích.`,
+    ans: `<strong>Đáp án:</strong> (2) <strong>True</strong> (£5.52 > £1.27) · (3) <strong>False</strong> (trái ngược mức chi £5.52/tháng) · (4) <strong>False</strong> (bài nêu rõ người tải lậu là khách hàng rất giá trị) · (5) <strong>True</strong> (<em>hardcore fans are extremely enthusiastic about paid-for services</em>).`
+  },
+  {
+    id: "V04", round: "Verbal", lang: "ES", tag: "Verdadero / Falso / No se puede decir",
+    srcText: "Assessment-Training Blog ES",
+    srcUrl: "https://blog.assessment-training.com/es/tests-de-aptitud/preguntas-verdadero-falso-no-se-puede-decir",
+    orig: "La biblioteca municipal abre de lunes a sábado de 9:00 a 20:00. Los domingos permanece cerrada, salvo el primer domingo de cada mes, cuando abre de 10:00 a 14:00 para actividades infantiles. El préstamo de libros es gratuito para empadronados; el resto paga 15 €/año.",
+    en: `The municipal library opens Mon–Sat 9:00–20:00. On Sundays it is closed, except the first Sunday of each month (10:00–14:00 for children's activities). Book loans are free for registered residents; others pay €15/year.<br><br>1. The library opens some Sundays.<br>2. Non-residents can borrow books for free.<br>3. Most library users are children.`,
+    vi: `Thư viện thành phố mở cửa thứ 2–7 từ 9h–20h. Chủ nhật đóng cửa, trừ Chủ nhật đầu tiên mỗi tháng (10h–14h cho hoạt động thiếu nhi). Mượn sách miễn phí cho cư dân đã đăng ký; người khác trả 15 €/năm.<br><br>1. Thư viện mở cửa vào một số ngày Chủ nhật.<br>2. Người không đăng ký cư trú có thể mượn sách miễn phí.<br>3. Phần lớn người dùng thư viện là trẻ em.`,
+    ans: `<strong>Đáp án:</strong> (1) <strong>True / Verdadero</strong> · (2) <strong>False / Falso</strong> (phải trả 15 €/năm) · (3) <strong>Cannot Say / No se puede decir</strong> (không nêu nhân khẩu học người dùng).`
+  },
+  {
+    id: "V05", round: "Verbal", lang: "ES", tag: "Bẫy Doanh thu vs Lợi nhuận",
+    srcText: "Assessment-Training Blog ES",
+    srcUrl: "https://blog.assessment-training.com/es/tests-de-aptitud/preguntas-verdadero-falso-no-se-puede-decir",
+    orig: "En 2025, Transnorte aumentó su facturación un 8 % hasta 54M €. El número de envíos creció un 12 %, aunque el importe medio por envío bajó debido a la paquetería pequeña de e-commerce, que ya supone más de la mitad de sus envíos.",
+    en: `In 2025, Transnorte increased revenue by 8% vs. 2024 to €54M. Shipments rose 12%, though average value per shipment fell due to small e-commerce parcels, now over half of shipments.<br><br>1. Transnorte's profits increased in 2025.<br>2. Transnorte made more shipments in 2025 than 2024.<br>3. E-commerce parcels account for less than half of shipments.`,
+    vi: `Năm 2025, doanh thu của Transnorte tăng 8% so với 2024 lên 54 triệu €. Số lượng kiện hàng tăng 12%, nhưng giá trị trung bình mỗi kiện giảm do bưu kiện nhỏ TMĐT chiếm hơn một nửa tổng số kiện.<br><br>1. Lợi nhuận của Transnorte tăng trong năm 2025.<br>2. Transnorte giao nhiều kiện hơn năm 2024.<br>3. Bưu kiện TMĐT chiếm ít hơn một nửa tổng số kiện.`,
+    ans: `<strong>Đáp án:</strong> (1) <strong>Cannot Say</strong> (Bẫy kinh điển: Doanh thu ≠ Lợi nhuận, thiếu dữ liệu chi phí) · (2) <strong>True</strong> (+12%) · (3) <strong>False</strong> (hơn một nửa).`
+  },
+  {
+    id: "V06", round: "Verbal", lang: "ES", tag: "Điều kiện chính sách",
+    srcText: "Assessment-Training Blog ES",
+    srcUrl: "https://blog.assessment-training.com/es/tests-de-aptitud/preguntas-verdadero-falso-no-se-puede-decir",
+    orig: "Empleados con más de 6 meses pueden teletrabajar hasta 2 días/semana. Atención al cliente queda excluida en diciembre. Los responsables pueden autorizar un 3er día solo si se solicita por escrito con 1 semana de antelación.",
+    en: `Employees with >6 months tenure can work remotely up to 2 days/week. Customer service is excluded during the December campaign. Managers may approve a 3rd remote day only if requested in writing 1 week in advance.<br><br>1. A finance employee (1 year tenure) can work remotely 2 days/week in December.<br>2. A customer service employee (2 years tenure) can never work remotely all year.<br>3. A manager can approve a 3rd day requested by phone the day before.`,
+    vi: `Nhân viên thâm niên &gt;6 tháng được làm từ xa tối đa 2 ngày/tuần. Bộ phận CSKH bị loại trừ trong tháng 12. Quản lý có thể duyệt ngày thứ 3 chỉ khi nộp đơn bằng văn bản trước 1 tuần.<br><br>1. Nhân viên Tài chính (1 năm kinh nghiệm) được làm từ xa 2 ngày/tuần vào tháng 12.<br>2. Nhân viên CSKH (2 năm kinh nghiệm) không được làm từ xa bất cứ lúc nào trong năm.<br>3. Quản lý có thể duyệt ngày thứ 3 nếu gọi điện xin trước 1 ngày.`,
+    ans: `<strong>Đáp án:</strong> (1) <strong>True</strong> (chỉ CSKH bị loại trừ tháng 12) · (2) <strong>False</strong> (chỉ trừ tháng 12) · (3) <strong>False</strong> (sai cả hình thức văn bản lẫn thời hạn trước 1 tuần).`
+  },
+  {
+    id: "V07", round: "Verbal", lang: "ES", tag: "Verbal + Tỷ lệ",
+    srcText: "Assessment-Training Blog ES",
+    srcUrl: "https://blog.assessment-training.com/es/tests-de-aptitud/preguntas-verdadero-falso-no-se-puede-decir",
+    orig: "En una encuesta a 1.200 residentes, el 62 % usa la bicicleta al menos 1 vez/semana. De ellos, algo menos de la mitad la usa para ir al trabajo.",
+    en: `In a survey of 1,200 residents, 62% use a bicycle at least once a week. Of these, slightly less than half use it to commute to work.<br><br><strong>Statement:</strong> Fewer than one-third of all respondents commute by bike at least once a week.`,
+    vi: `Khảo sát 1.200 cư dân cho thấy 62% đạp xe ít nhất 1 lần/tuần. Trong số đó, chưa đến một nửa dùng xe đạp để đi làm.<br><br><strong>Phát biểu:</strong> Chưa đến một phần ba (33.3%) tổng số người được khảo sát đi làm bằng xe đạp ít nhất 1 lần/tuần.`,
+    ans: `<strong>Đáp án: True / Verdadero</strong>.<br><em>Giải thích:</em> Dưới 1/2 của 62% tức là &lt;31%, nhỏ hơn 1/3 (33.3%).`
+  },
+  {
+    id: "V08", round: "Verbal", lang: "FR", tag: "Vrai / Faux / Impossible à dire",
+    srcText: "PsychotechniqueTest.fr (SHL)",
+    srcUrl: "https://psychotechniquetest.fr/shl/",
+    orig: "Les ventes en ligne ont augmenté cette année, mais les ventes en magasin ont légèrement diminué. La direction estime que la stratégie digitale doit continuer à être renforcée.",
+    en: `Online sales increased this year, while in-store sales slightly decreased. Management believes the digital strategy should continue to be strengthened.<br><br><strong>Statement:</strong> Total company sales increased this year.`,
+    vi: `Doanh số bán online năm nay tăng, nhưng doanh số tại cửa hàng giảm nhẹ. Ban lãnh đạo cho rằng cần tiếp tục đẩy mạnh chiến lược số.<br><br><strong>Phát biểu:</strong> Tổng doanh số của công ty tăng trong năm nay.`,
+    ans: `<strong>Đáp án: Impossible à dire (Cannot Say)</strong>.<br><em>Giải thích:</em> Không có số liệu tỷ trọng hay doanh thu tuyệt đối của hai kênh nên không thể biết phần tăng có bù đắp được phần giảm hay không.`
+  },
+  {
+    id: "V09", round: "Verbal", lang: "FR", tag: "Vrai / Faux / Impossible à dire",
+    srcText: "PsychotechniqueTest.fr (SHL)",
+    srcUrl: "https://psychotechniquetest.fr/shl/",
+    orig: "Les demandes simples seront traitées par une équipe dédiée. Les demandes complexes continueront d'être transférées aux conseillers spécialisés.",
+    en: `Simple customer requests will now be handled by a dedicated team to shorten response times. Complex requests will continue to be routed to specialized advisors. Management notes no jobs will be cut.<br><br><strong>Statement:</strong> All customer requests will now be handled by the dedicated team for simple requests.`,
+    vi: `Các yêu cầu đơn giản của khách hàng sẽ do đội chuyên trách xử lý để rút ngắn thời gian phản hồi. Các yêu cầu phức tạp vẫn chuyển cho chuyên viên chuyên sâu. Không có vị trí nào bị cắt giảm.<br><br><strong>Phát biểu:</strong> Tất cả yêu cầu khách hàng giờ đây đều do đội chuyên trách xử lý.`,
+    ans: `<strong>Đáp án: Faux (False)</strong>.<br><em>Giải thích:</em> Mâu thuẫn trực tiếp với câu "yêu cầu phức tạp vẫn chuyển cho chuyên viên chuyên sâu".`
+  },
+  {
+    id: "V10", round: "Verbal", lang: "PT", tag: "Từ vựng & Tương đồng",
+    srcText: "Assessment-Training Blog PT",
+    srcUrl: "https://blog.assessment-training.com/pt/testes-de-aptidao/raciocinio-verbal-exercicios",
+    orig: "Q1: sinónimo de perentório? | Q2: antónimo de prolixo? | Q3: Biblioteca : livros :: pinacoteca : ?",
+    en: `1. Synonym of <em>peremptory (perentório)</em>: A) hesitant B) categorical C) urgent D) provisional<br>2. Antonym of <em>prolix / wordy (prolixo)</em>: A) extensive B) confusing C) concise D) rigorous<br>3. Library is to books as <em>pinacoteca</em> is to: A) pine trees B) records C) coins D) paintings`,
+    vi: `1. Từ đồng nghĩa của <em>perentório (dứt khoát, không bàn cãi)</em>: A) do dự B) dứt khoát/rõ ràng C) khẩn cấp D) tạm thời<br>2. Từ trái nghĩa của <em>prolixo (dài dòng, rườm rà)</em>: A) dài B) rối rắm C) súc tích D) nghiêm ngặt<br>3. Thư viện tương ứng với sách như phòng trưng bày tranh (pinacoteca) tương ứng với: A) thông B) đĩa nhạc C) tiền xu D) tranh vẽ`,
+    ans: `<strong>Đáp án:</strong> (1) <strong>B</strong> · (2) <strong>C</strong> · (3) <strong>D</strong>.`
+  },
+  {
+    id: "V11", round: "Verbal", lang: "PT", tag: "V / F / Não é possível saber",
+    srcText: "Assessment-Training Blog PT",
+    srcUrl: "https://blog.assessment-training.com/pt/testes-de-aptidao/raciocinio-verbal-exercicios",
+    orig: "Desde março, a renovação do cartão de estacionamento pode ser pedida ao balcão ou pela internet. O pedido pela internet só fica concluído depois de enviar o comprovativo de morada.",
+    en: `Since March, parking permit renewal can be requested at the counter or online. An online request is only completed after submitting proof of address.<br><br>1. An online request is completed even without proof of address.<br>2. Before March, renewal could only be requested at the counter.`,
+    vi: `Từ tháng 3, việc gia hạn thẻ đỗ xe có thể thực hiện tại quầy hoặc trực tuyến. Hồ sơ trực tuyến chỉ hoàn tất sau khi người nộp gửi giấy xác nhận địa chỉ.<br><br>1. Hồ sơ trực tuyến vẫn hoàn tất dù không có giấy xác nhận địa chỉ.<br>2. Trước tháng 3, gia hạn chỉ có thể thực hiện tại quầy.`,
+    ans: `<strong>Đáp án:</strong> (1) <strong>False (Falso)</strong> · (2) <strong>Cannot Say (Não é possível saber)</strong> — bài chỉ nói quy định từ tháng 3 trở đi.`
+  },
+  {
+    id: "V12", round: "Verbal", lang: "DE", tag: "Wahr / Falsch / Unbestimmt",
+    srcText: "JobTestPrep DE (SHL kostenlos)",
+    srcUrl: "https://www.jobtestprep.de/shl-test-kostenlos",
+    orig: "Eines der entscheidenden Elemente des Leistungsmanagements ist es, Menschen zu coachen, damit sie die Fähigkeiten entwickeln, die ihnen helfen können, in der Unternehmenshierarchie aufzusteigen.",
+    en: `A key element of performance management is coaching people to develop skills that <em>can help</em> them succeed and rise in the corporate hierarchy.<br><br><strong>Statement:</strong> Conducting performance management is decisive (mandatory) to climb the career ladder.`,
+    vi: `Một yếu tố quan trọng của quản trị hiệu suất là huấn luyện nhân viên phát triển kỹ năng <em>có thể giúp</em> họ thành công và thăng tiến.<br><br><strong>Phát biểu:</strong> Thực hiện quản trị hiệu suất là điều kiện bắt buộc/quyết định để thăng tiến.`,
+    ans: `<strong>Đáp án: Cannot Say (Unbestimmt)</strong>.<br><em>Giải thích:</em> Bài nói "có thể giúp" ( yếu tố hỗ trợ), không nói đây là điều kiện bắt buộc duy nhất để thăng tiến.`
+  },
+  {
+    id: "V13", round: "Verbal", lang: "JA", tag: "GAB 言語 (Suntory / Tamatebako)",
+    srcText: "Unistyle / Noah's Ark Japan",
+    srcUrl: "https://unistyleinc.com/techniques/962",
+    orig: "動物どうしのけんかは、相手を殺さないことが多い。ダマシカ（鹿の一種）は、互いに角をぶつけあい、この力くらべで、長く持ちこたえたほうが勝ちになる。",
+    en: `Fights between animals rarely result in death. Fallow deer lower their heads and clash antlers; in this test of strength, the one that holds out longer wins.<br><br><strong>Q:</strong> In fallow deer fights, they clash heads/antlers and the one that holds out longer wins. (A: True / B: False / C: Cannot Say)`,
+    vi: `Các cuộc đấu giữa động vật thường không giết chết đối thủ. Hươu Fallow (ダマシカ) cúi đầu húc gạc vào nhau; ai trụ lâu hơn sẽ thắng.<br><br><strong>Câu hỏi:</strong> Trong trận đấu của hươu Fallow, chúng húc đầu/gạc và con nào trụ lâu hơn thì thắng. (A: Đúng / B: Sai / C: Không thể kết luận)`,
+    ans: `<strong>Đáp án: A — True (明らかに正しい)</strong>. Được nêu trực tiếp trong văn bản.`
+  },
+  {
+    id: "V14", round: "Verbal", lang: "TH", tag: "Tương đồng & Suy luận",
+    srcText: "pfaifa.com Aptitude Practice",
+    srcUrl: "https://pfaifa.com/aptitude/",
+    orig: "นาฬิกา : บอกเวลา เช่นเดียวกับ เครื่องชั่ง : ?",
+    en: `<strong>Q1 (Analogy):</strong> Clock : tell time :: Scale : ?<ol class="options-list" type="A"><li>tell direction</li><li>enlarge image</li><li>measure length</li><li>weigh mass</li></ol><strong>Q2 (Inference):</strong> A clinic separates appointment and walk-in queues, but emergencies are always triaged first. What can be inferred?<ol class="options-list" type="A"><li>No screening is needed before queuing</li><li>Check latest formula before answering</li><li>All appointments are seen before emergencies</li><li>Service order does not depend solely on arrival time</li></ol>`,
+    vi: `<strong>Câu 1 (Tương đồng):</strong> Đồng hồ : xem giờ :: Cái cân : ?<ol class="options-list" type="A"><li>xác định phương hướng</li><li>phóng to hình ảnh</li><li>đo chiều dài</li><li>cân khối lượng</li></ol><strong>Câu 2 (Suy luận):</strong> Phòng khám tách hàng chờ đặt lịch và vãng lai, nhưng ca cấp cứu luôn được ưu tiên đánh giá trước. Suy luận nào đúng?<ol class="options-list" type="A"><li>Không cần sàng lọc trước khi xếp hàng</li><li>Cập nhật công thức mới nhất</li><li>Mọi khách đặt lịch được khám trước ca cấp cứu</li><li>Thứ tự phục vụ không chỉ phụ thuộc vào thời điểm đến</li></ol>`,
+    ans: `<strong>Đáp án:</strong> Q1: <strong>D</strong> (cân khối lượng) · Q2: <strong>D</strong> (vì ca cấp cứu luôn chen lên trước).`
+  },
+
+  // ==================== ROUND 1: LOGICAL ====================
+  {
+    id: "L01", round: "Logical", lang: "ZH", tag: "Tam đoạn luận (Syllogism)",
+    srcText: "AhaSlides ZH-TW (Analytical Reasoning)",
+    srcUrl: "https://ahaslides.com/zh-TW/blog/analytical-reasoning-questions/",
+    orig: "陳述：所有醫生都是大學畢業；有些大學畢業生是運動員。（1）有些醫生是運動員。（2）有些運動員是大學畢業生。",
+    en: `Statements: All doctors are university graduates. Some university graduates are athletes.<br>Conclusions: (1) Some doctors are athletes. (2) Some athletes are university graduates.<ol class="options-list" type="A"><li>Only 1</li><li>Only 2</li><li>Both</li><li>Neither</li></ol>`,
+    vi: `Mệnh đề: Mọi bác sĩ đều tốt nghiệp đại học. Một số sinh viên tốt nghiệp đại học là vận động viên.<br>Kết luận: (1) Một số bác sĩ là vận động viên. (2) Một số vận động viên là người tốt nghiệp đại học.<ol class="options-list" type="A"><li>Chỉ 1</li><li>Chỉ 2</li><li>Cả hai</li><li>Không kết luận nào</li></ol>`,
+    ans: `<strong>Đáp án: B (Chỉ 2)</strong>.<br><em>Giải thích:</em> Mệnh đề "một số A là B" luôn đảo thành "một số B là A". Tập bác sĩ và vận động viên không bắt buộc phải giao nhau.`
+  },
+  {
+    id: "L02", round: "Logical", lang: "ZH", tag: "Phủ định & Điều kiện cần",
+    srcText: "AhaSlides ZH-TW (Analytical Reasoning)",
+    srcUrl: "https://ahaslides.com/zh-TW/blog/analytical-reasoning-questions/",
+    orig: "Q14: 如果下雨，比賽取消。比賽沒有取消。 | Q15: 只有經理才有鑰匙。湯姆不是經理。",
+    en: `<strong>Q14:</strong> If it rains, the match is cancelled. The match was not cancelled. What follows?<br><strong>Q15:</strong> Only managers have keys. Tom is not a manager. Which follows? (1) Tom does not have a key. (2) Every manager has a key.`,
+    vi: `<strong>Câu 14:</strong> Nếu trời mưa, trận đấu bị hủy. Trận đấu không bị hủy. Kết luận nào đúng?<br><strong>Câu 15:</strong> Chỉ quản lý mới có chìa khóa. Tom không phải quản lý. Kết luận nào đúng? (1) Tom không có chìa khóa. (2) Mọi quản lý đều có chìa khóa.`,
+    ans: `<strong>Đáp án:</strong> Q14: <strong>Trời không mưa</strong> (Modus tollens: P→Q, ¬Q ⇒ ¬P). · Q15: <strong>Chỉ (1) đúng</strong> ("chỉ" là điều kiện cần, không phải mọi quản lý đều phải giữ chìa khóa).`
+  },
+  {
+    id: "L03", round: "Logical", lang: "ZH", tag: "Sắp xếp lịch trình (Ordering)",
+    srcText: "AhaSlides ZH-TW (Analytical Reasoning)",
+    srcUrl: "https://ahaslides.com/zh-TW/blog/analytical-reasoning-questions/",
+    orig: "五個部門輪流簡報（週一到週五）：財務在人資之前；法務不在週一或週五，也不在人資後一天；IT在銷售後第二天；銷售不在週一。IT在哪一天？",
+    en: `Five departments present Mon–Fri (one per day): Finance is before HR. Legal is neither Mon nor Fri, nor the day right after HR. IT is two days after Sales. Sales is not on Monday. Which day does IT present?<ol class="options-list" type="A"><li>Tuesday</li><li>Wednesday</li><li>Thursday</li><li>Friday</li></ol>`,
+    vi: `5 phòng ban thuyết trình từ Thứ 2 đến Thứ 6: Tài chính trước Nhân sự. Pháp chế không vào T2/T6 và không ngay sau Nhân sự. IT sau Kinh doanh 1 ngày (chênh 2 vị trí theo bản gốc: "後第二天" / kế tiếp ngày sau). Kinh doanh không vào T2. Hỏi IT thuyết trình thứ mấy?<ol class="options-list" type="A"><li>Thứ Ba</li><li>Thứ Tư</li><li>Thứ Năm</li><li>Thứ Sáu</li></ol>`,
+    ans: `<strong>Đáp án: C (Thứ Năm)</strong>.<br><em>Lịch duy nhất hợp lệ:</em> T2 = Tài chính, T3 = Pháp chế, T4 = Kinh doanh, <strong>T5 = IT</strong>, T6 = Nhân sự.`
+  },
+  {
+    id: "L04", round: "Logical", lang: "ZH", tag: "Sắp xếp tầng lầu (Floor Puzzle)",
+    srcText: "AhaSlides ZH-TW (Analytical Reasoning)",
+    srcUrl: "https://ahaslides.com/zh-TW/blog/analytical-reasoning-questions/",
+    orig: "五個團隊位於1至5樓：銷售在營運正上方；技術在銷售上方但不在頂層；法務在設計下方；設計不在技術正上方。誰在4樓？",
+    en: `Five teams occupy floors 1–5. Sales is immediately above Operations. Tech is above Sales, not on the top floor. Legal is below Design. Design is not immediately above Tech. Which team is on Floor 4?<ol class="options-list" type="A"><li>Design</li><li>Legal</li><li>Sales</li><li>Tech</li></ol>`,
+    vi: `5 nhóm ở các tầng 1–5. Kinh doanh ngay trên Vận hành. Công nghệ ở trên Kinh doanh nhưng không ở tầng 5. Pháp chế ở dưới Thiết kế. Thiết kế không ở ngay trên Công nghệ. Hỏi nhóm nào ở tầng 4?<ol class="options-list" type="A"><li>Thiết kế</li><li>Pháp chế</li><li>Kinh doanh</li><li>Công nghệ</li></ol>`,
+    ans: `<strong>Đáp án: B (Pháp chế)</strong>.<br><em>Thứ tự 1 → 5:</em> Vận hành (1), Kinh doanh (2), Công nghệ (3), <strong>Pháp chế (4)</strong>, Thiết kế (5).`
+  },
+  {
+    id: "L05", round: "Logical", lang: "EN", tag: "Deductive Ordering (SHL)",
+    srcText: "ReasoningCampus (SHL Deductive)",
+    srcUrl: "https://reasoningcampus.com/advanced-shl-deductive-reasoning-6-practical-questions/",
+    orig: "",
+    en: `Arrange Ada, Ben, Cam, Dev, and Eli in positions 1st–5th (once each): Ada is before Cam (A &lt; C). Ben is immediately before Dev (BD block). Eli is neither first nor last.<br><br>Which statement <strong>must be true</strong>? (And which cannot be true?)`,
+    vi: `Xếp Ada, Ben, Cam, Dev, Eli vào 5 vị trí 1–5: Ada đứng trước Cam (A &lt; C). Ben đứng ngay trước Dev (cụm BD). Eli không đứng đầu và không đứng cuối.<br><br>Khẳng định nào <strong>chắc chắn đúng</strong>? (Và khẳng định nào không thể xảy ra?)`,
+    ans: `<strong>Đáp án:</strong> Chắc chắn đúng: <strong>Dev không thể đứng thứ 1</strong> (cần Ben ngay trước). Không thể xảy ra: <strong>Ben đứng thứ 5</strong> (hết chỗ cho Dev). Một thứ tự hợp lệ: A–B–D–E–C.`
+  },
+  {
+    id: "L06", round: "Logical", lang: "EN", tag: "Syllogisms (IndiaBIX Set)",
+    srcText: "IndiaBIX — Syllogism",
+    srcUrl: "https://www.indiabix.com/verbal-reasoning/syllogism/",
+    orig: "",
+    en: `1. Some actors are singers. All singers are dancers. → (I) Some actors are dancers. (II) No singer is actor.<br>2. All harmoniums are instruments. All instruments are flutes. → (I) All flutes are instruments. (II) All harmoniums are flutes.<br>3. Some ants are parrots. All parrots are apples. → (I) All apples are parrots. (II) Some ants are apples.<br>4. Some papers are pens. All pencils are pens. → (I) Some pens are pencils. (II) Some pens are papers.`,
+    vi: `1. Một số diễn viên là ca sĩ. Mọi ca sĩ là vũ công. → (I) Một số diễn viên là vũ công. (II) Không ca sĩ nào là diễn viên.<br>2. Mọi đàn harmonium là nhạc cụ. Mọi nhạc cụ là sáo. → (I) Mọi sáo là nhạc cụ. (II) Mọi harmonium là sáo.<br>3. Một số kiến là vẹt. Mọi vẹt là táo. → (I) Mọi táo là vẹt. (II) Một số kiến là táo.<br>4. Một số giấy là bút. Mọi bút chì là bút. → (I) Một số bút là bút chì. (II) Một số bút là giấy.`,
+    ans: `<strong>Đáp án:</strong> (1) <strong>Chỉ I</strong> · (2) <strong>Chỉ II</strong> · (3) <strong>Chỉ II</strong> · (4) <strong>Cả I và II</strong>.`
+  },
+  {
+    id: "L07", round: "Logical", lang: "EN", tag: "Blood Relations",
+    srcText: "IndiaBIX — Blood Relations",
+    srcUrl: "https://www.indiabix.com/verbal-reasoning/blood-relation-test/",
+    orig: "",
+    en: `1. Pointing to a photo of a boy, Suresh said, "He is the son of the only son of my mother." How is Suresh related to the boy?<br>2. If <code>A+B</code> = A is mother of B; <code>A-B</code> = brother; <code>A%B</code> = father; <code>A×B</code> = sister, which shows P is the maternal uncle of Q?<br>3. A is brother of B; B is sister of C; C is father of D. How is D related to A?`,
+    vi: `1. Chỉ vào ảnh một cậu bé, Suresh nói: "Nó là con trai của đứa con trai duy nhất của mẹ tôi." Suresh là gì của cậu bé?<br>2. Nếu <code>A+B</code>: A là mẹ B; <code>A-B</code>: anh/em trai; <code>A%B</code>: cha; <code>A×B</code>: chị/em gái. Biểu thức nào cho thấy P là cậu ruột của Q?<br>3. A là anh/em trai của B; B là chị/em gái của C; C là cha của D. D là gì của A?`,
+    ans: `<strong>Đáp án:</strong> (1) <strong>Cha (Father)</strong> · (2) <strong><code>P - M + N × Q</code></strong> (P là anh/em trai của M, M là mẹ N, N là chị/em gái Q) · (3) <strong>Không xác định được</strong> (không rõ giới tính của D: cháu trai hay cháu gái).`
+  },
+  {
+    id: "L08", round: "Logical", lang: "EN", tag: "Alphanumeric Sequence",
+    srcText: "JobTestPrep (Free SHL Practice)",
+    srcUrl: "https://www.jobtestprep.com/free-shl-practice-test",
+    orig: "",
+    en: `Find the pattern in the alternating sequence: <code>0Z → 1A → 1Y → 2B → 3X → ?</code>`,
+    vi: `Tìm quy luật của chuỗi xen kẽ: <code>0Z → 1A → 1Y → 2B → 3X → ?</code>`,
+    ans: `<strong>Đáp án phân tích:</strong> Hai chuỗi lồng nhau — <em>Chữ cái:</em> giảm dần từ Z (Z, Y, X...) xen kẽ tăng dần từ A (A, B, C...); <em>Số:</em> theo chuỗi cộng dồn 0, 1, 1, 2, 3, <strong>5</strong> (Fibonacci). Phần tử kế tiếp: <strong>5C</strong>.`
+  },
+  {
+    id: "L09", round: "Logical", lang: "ES", tag: "Xoay hình & Ma trận 3×3",
+    srcText: "Assessment-Training Blog ES",
+    srcUrl: "https://blog.assessment-training.com/es/tests-de-aptitud/pruebas-psicometricas-con-respuestas",
+    orig: "P8: flecha arriba → derecha → abajo → ? | P9: círculo (1 punto) → cuadrado (3) → círculo (5) → ? | P10: Matriz 3×3 (círculo blanco, cuadrado gris, triángulo negro).",
+    en: `1. Arrow points Up → Right → Down → ?<br>2. Circle (1 dot) → Square (3 dots) → Circle (5 dots) → ?<br>3. 3×3 Matrix: Row 1 [white circle, grey square, black triangle]; Row 2 [grey square, black triangle, white circle]; Row 3 [black triangle, white circle, ?]`,
+    vi: `1. Mũi tên chỉ Lên → Phải → Xuống → ?<br>2. Tròn (1 chấm) → Vuông (3 chấm) → Tròn (5 chấm) → ?<br>3. Ma trận 3×3: Hàng 1 [tròn trắng, vuông xám, tam giác đen]; Hàng 2 [vuông xám, tam giác đen, tròn trắng]; Hàng 3 [tam giác đen, tròn trắng, ?]`,
+    ans: `<strong>Đáp án:</strong> (1) <strong>Trái</strong> (xoay 90° cùng chiều kim đồng hồ) · (2) <strong>Vuông có 7 chấm</strong> (đổi hình xen kẽ, +2 chấm) · (3) <strong>Vuông xám</strong> (mỗi hàng/cột đủ 3 hình và 3 màu).`
+  },
+  {
+    id: "L10", round: "Logical", lang: "FR", tag: "Dãy số & Kiểm tra mã",
+    srcText: "PsychotechniqueTest.fr (SHL)",
+    srcUrl: "https://psychotechniquetest.fr/shl/",
+    orig: "Q4: 2 - 4 - 8 - 16 - ? | Q6: Original NX-7842-PL vs Copié NX-7482-PL",
+    en: `1. Complete the sequence: <code>2, 4, 8, 16, ?</code><br>2. Compare Original code <code>NX-7842-PL</code> vs. Copied <code>NX-7482-PL</code>.<br>3. All validated reports are archived. Some financial documents are validated reports.`,
+    vi: `1. Hoàn thành dãy số: <code>2, 4, 8, 16, ?</code><br>2. So sánh mã gốc <code>NX-7842-PL</code> và bản sao <code>NX-7482-PL</code>.<br>3. Mọi báo cáo đã duyệt đều được lưu trữ. Một số tài liệu tài chính là báo cáo đã duyệt.`,
+    ans: `<strong>Đáp án:</strong> (1) <strong>32</strong> (×2) · (2) <strong>Có lỗi</strong> (đảo chữ số 84 → 48) · (3) <strong>Một số tài liệu tài chính được lưu trữ</strong>.`
+  },
+  {
+    id: "L11", round: "Logical", lang: "DE", tag: "Zahlenreihen (5 dãy số)",
+    srcText: "Einstellungstests-ueben.de",
+    srcUrl: "https://www.einstellungstests-ueben.de/zahlenreihen-test",
+    orig: "1) 4, 7, 12, 19, 28, … | 2) 2, 6, 18, 54, … | 3) 5, 10, 8, 16, 14, 28, … | 4) 1, 20, 3, 17, 5, 14, 7, … | 5) 100, 50, 52, 26, 28, …",
+    en: `Find the next number in each series:<br>1) <code>4, 7, 12, 19, 28, ?</code><br>2) <code>2, 6, 18, 54, ?</code><br>3) <code>5, 10, 8, 16, 14, 28, ?</code><br>4) <code>1, 20, 3, 17, 5, 14, 7, ?</code><br>5) <code>100, 50, 52, 26, 28, ?</code>`,
+    vi: `Tìm số tiếp theo của mỗi dãy:<br>1) <code>4, 7, 12, 19, 28, ?</code><br>2) <code>2, 6, 18, 54, ?</code><br>3) <code>5, 10, 8, 16, 14, 28, ?</code><br>4) <code>1, 20, 3, 17, 5, 14, 7, ?</code><br>5) <code>100, 50, 52, 26, 28, ?</code>`,
+    ans: `<strong>Đáp án:</strong> (1) <strong>39</strong> (+3, +5, +7, +9, +11) · (2) <strong>162</strong> (×3) · (3) <strong>26</strong> (xen kẽ ×2, −2) · (4) <strong>11</strong> (lồng 2 dãy: lẻ +2, chẵn −3) · (5) <strong>14</strong> (xen kẽ ÷2, +2).`
+  },
+  {
+    id: "L12", round: "Logical", lang: "DE", tag: "Câu đố suy luận (Museum)",
+    srcText: "JobTestPrep DE",
+    srcUrl: "https://www.jobtestprep.de/shl-test-kostenlos",
+    orig: "4 Gemälde (Landschaft, Küche, Park, Orangen) von Jones, Smith, Hardy, Lane. Landschaft neben Smith und zwischen Park und Hardy. Jones malte weder Landschaft noch Orangen.",
+    en: `Four paintings (Landscape, Kitchen, Park, Oranges) hang in a row, by Jones, Smith, Hardy, Lane. Landscape is next to Smith's painting and between Park and Hardy's painting. Jones painted neither Landscape nor Oranges. Who painted the Kitchen?`,
+    vi: `4 bức tranh (Phong cảnh, Nhà bếp, Công viên, Quả cam) do Jones, Smith, Hardy, Lane vẽ. Bức Phong cảnh nằm cạnh tranh của Smith và nằm giữa tranh Công viên và tranh của Hardy. Jones không vẽ Phong cảnh hay Quả cam. Ai vẽ bức Nhà bếp?`,
+    ans: `<strong>Đáp án: Jones vẽ bức Nhà bếp</strong>.<br><em>Phân bổ:</em> Lane = Phong cảnh, Smith = Công viên, Hardy = Quả cam, <strong>Jones = Nhà bếp</strong>.`
+  },
+  {
+    id: "L13", round: "Logical", lang: "JA", tag: "SPI 推論 (Màu bóng)",
+    srcText: "Noah's Ark Japan (Suntory Guide)",
+    srcUrl: "https://noahs-ark.co.jp/suntory-test/",
+    orig: "A・B・Cの3人が赤・青・緑のボールを1つずつ持つ（重複なし）。①Aが緑→Cは赤 ②Bが赤→Aは青でない ③Cは青でない。確実に言えるのは？",
+    en: `A, B, and C each hold one ball (Red, Blue, or Green; no duplicates).<br>• If A holds Green, C holds Red.<br>• If B holds Red, A does not hold Blue.<br>• C does not hold Blue.<br>Which statement is <strong>definitely true</strong>?`,
+    vi: `A, B, C mỗi người giữ 1 quả bóng (Đỏ, Xanh dương, Xanh lá; không trùng).<br>• Nếu A giữ Xanh lá thì C giữ Đỏ.<br>• Nếu B giữ Đỏ thì A không giữ Xanh dương.<br>• C không giữ Xanh dương.<br>Điều nào <strong>chắc chắn đúng</strong>?`,
+    ans: `<strong>Đáp án: B không giữ bóng Đỏ</strong>.<br><em>Chứng minh phản chứng:</em> Giả sử B giữ Đỏ → A không thể giữ Xanh dương (điều kiện 2) và không giữ Đỏ → A phải giữ Xanh lá → theo điều kiện 1, C phải giữ Đỏ (mâu thuẫn với B giữ Đỏ!).`
+  },
+  {
+    id: "L14", round: "Logical", lang: "JA", tag: "SPI 推論 (Thời gian họp)",
+    srcText: "Career-Tasu Japan",
+    srcUrl: "https://job.career-tasu.jp/guide/step/168/",
+    orig: "X「3時間以上予約」 Y「ちょうど4時間予約」 Z「5時間未満しか予約されていない」",
+    en: `Conference room booking: X = "Booked ≥ 3 hrs." Y = "Booked exactly 4 hrs." Z = "Booked &lt; 5 hrs."<ol class="options-list" type="A"><li>If X is true, Y must be true</li><li>If Y is true, X must be true</li><li>If Z is true, Y must be true</li></ol>`,
+    vi: `Về thời gian đặt phòng họp: X = "Đặt từ 3 giờ trở lên." Y = "Đặt đúng 4 giờ." Z = "Đặt dưới 5 giờ."<ol class="options-list" type="A"><li>Nếu X đúng thì Y chắc chắn đúng</li><li>Nếu Y đúng thì X chắc chắn đúng</li><li>Nếu Z đúng thì Y chắc chắn đúng</li></ol>`,
+    ans: `<strong>Đáp án: B</strong> (nếu t = 4 giờ thì chắc chắn t ≥ 3 giờ). Phản ví dụ bác bỏ A (t = 3) và C (t = 2).`
+  },
+  {
+    id: "L15", round: "Logical", lang: "ID", tag: "Silogisme TPA",
+    srcText: "Scribd Indonesia (TPA Silogisme)",
+    srcUrl: "https://id.scribd.com/document/435072280/Contoh-Soal-TPA-Penalaran-Silogisme-docx",
+    orig: "Tidak ada pemalas yang sukses. Semua yang sukses sejahtera hidupnya. Jadi…",
+    en: `No lazy person is successful. All successful people live prosperously. Therefore…<ol class="options-list" type="A"><li>Some lazy people are not successful</li><li>No lazy person lives prosperously</li><li>All lazy people are successful</li><li>Some prosperous people are not lazy</li></ol>`,
+    vi: `Không có người lười biếng nào thành công. Mọi người thành công đều có cuộc sống thịnh vượng. Do đó…<ol class="options-list" type="A"><li>Một số người lười không thành công</li><li>Không người lười nào sống thịnh vượng</li><li>Mọi người lười đều thành công</li><li>Một số người sống thịnh vượng không phải người lười</li></ol>`,
+    ans: `<strong>Đáp án: D</strong> (nhóm người thành công nằm trong tập thịnh vượng và hoàn toàn tách rời khỏi tập lười biếng).`
+  },
+  {
+    id: "L16", round: "Logical", lang: "PT", tag: "Silogismo",
+    srcText: "Assessment-Training Blog PT",
+    srcUrl: "https://blog.assessment-training.com/pt/testes-de-aptidao/raciocinio-verbal-exercicios",
+    orig: "Nenhum documento urgente está em arquivo. Alguns documentos assinados estão em arquivo.",
+    en: `No urgent document is in the archive. Some signed documents are in the archive. What must be true?`,
+    vi: `Không có tài liệu khẩn cấp nào nằm trong kho lưu trữ. Một số tài liệu đã ký nằm trong kho lưu trữ. Điều gì chắc chắn đúng?`,
+    ans: `<strong>Đáp án: Một số tài liệu đã ký không phải tài liệu khẩn cấp</strong> (chính là các tài liệu đã ký đang nằm trong kho lưu trữ).`
+  },
+  {
+    id: "L17", round: "Logical", lang: "ZH", tag: "Khác biệt & Dãy lũy thừa",
+    srcText: "AhaSlides ZH-TW (IQ Quiz)",
+    srcUrl: "https://ahaslides.com/zh-TW/blog/iq-quiz-questions-and-answers/",
+    orig: "Q8: 7 之於 49，如同 12 之於？ | Q10: 哪個數字不屬於這個範疇？27、64、125、150、216",
+    en: `1. 7 is to 49 as 12 is to: (84 / 96 / 144 / 169)<br>2. Odd one out: <code>27, 64, 125, 150, 216</code><br>3. Calculate: <code>7 × 9 − 3 × 4 + 10</code>`,
+    vi: `1. 7 với 49 giống như 12 với: (84 / 96 / 144 / 169)<br>2. Tìm số khác quy luật: <code>27, 64, 125, 150, 216</code><br>3. Tính nhanh: <code>7 × 9 − 3 × 4 + 10</code>`,
+    ans: `<strong>Đáp án:</strong> (1) <strong>144</strong> (12²) · (2) <strong>150</strong> (còn lại đều là lập phương hoàn hảo: 3³, 4³, 5³, 6³) · (3) <strong>61</strong> (63 − 12 + 10).`
+  },
+
+  // ==================== ROUND 2: NUMERICAL & DI ====================
+  {
+    id: "N01", round: "Numerical", lang: "EN", tag: "Bảng dữ liệu 8 câu (Quarterly Sales)",
+    srcText: "PracticeAptitudeTests (Full Table)",
+    srcUrl: "https://www.practiceaptitudetests.com/resources/numerical-reasoning-test-examples/",
+    orig: "",
+    en: `<strong>Table — Quarterly Sales by Region (£000s):</strong>
+    <div class="table-wrap"><table><tr><th>Region</th><th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th></tr>
+    <tr><td>North</td><td>240</td><td>264</td><td>300</td><td>285</td></tr>
+    <tr><td>South</td><td>180</td><td>171</td><td>198</td><td>225</td></tr>
+    <tr><td>East</td><td>150</td><td>165</td><td>150</td><td>180</td></tr>
+    <tr><td>West</td><td>210</td><td>231</td><td>252</td><td>240</td></tr></table></div>
+    1. % increase in North sales from Q1 to Q2?<br>2. South's average quarterly sales?<br>3. Median of North's quarterly sales?<br>4. Simplest ratio of North Q4 to South Q4?<br>5. North's % share of total Q4 sales (1 d.p.)?<br>6. West Q3 was 20% higher than previous year's Q3. Previous year's Q3?<br>7. East Q4 in EUR at £1 = €1.16?`,
+    vi: `<strong>Bảng — Doanh số theo quý từng khu vực (nghìn bảng Anh, £000s):</strong> (dùng bảng bên trái)<br>1. % tăng trưởng doanh số khu vực North từ Q1 lên Q2?<br>2. Doanh số trung bình mỗi quý của South?<br>3. Trung vị (median) doanh số 4 quý của North?<br>4. Tỷ lệ tối giản doanh số Q4 của North so với South?<br>5. North chiếm bao nhiêu % tổng doanh số Q4 (làm tròn 1 chữ số thập phân)?<br>6. Q3 của West cao hơn 20% so với Q3 năm trước. Hỏi Q3 năm trước?<br>7. Đổi doanh số Q4 của East sang EUR với tỷ giá £1 = €1.16?`,
+    ans: `<strong>Đáp án &amp; Công thức:</strong><br>1. <strong>10%</strong> = (264 − 240) / 240. <em>(Bẫy: 9.1% là chia nhầm cho số mới 264!)</em><br>2. <strong>£193,500</strong> = (180+171+198+225)/4 × 1,000.<br>3. <strong>£274,500</strong> = (264 + 285) / 2 × 1,000.<br>4. <strong>19 : 15</strong> = 285 : 225 (chia cả hai cho 15).<br>5. <strong>30.6%</strong> = 285 / (285+225+180+240) = 285 / 930.<br>6. <strong>£210,000</strong> = 252 / 1.2 × 1,000.<br>7. <strong>€208,800</strong> = £180,000 × 1.16.`
+  },
+  {
+    id: "N02", round: "Numerical", lang: "EN", tag: "Trung bình có trọng số",
+    srcText: "PracticeAptitudeTests",
+    srcUrl: "https://www.practiceaptitudetests.com/resources/numerical-reasoning-test-examples/",
+    orig: "",
+    en: `Team A (5 staff) averages 22.6 calls/day. Team B (10 staff) averages 24.5 calls/day. What is the combined average calls/day?`,
+    vi: `Đội A (5 nhân viên) đạt trung bình 22.6 cuộc gọi/ngày. Đội B (10 nhân viên) đạt trung bình 24.5 cuộc gọi/ngày. Hỏi mức trung bình gộp của cả hai đội?`,
+    ans: `<strong>Đáp án: 23.9 cuộc/ngày</strong>.<br><em>Lời giải:</em> (5×22.6 + 10×24.5) / 15 = (113 + 245) / 15 = 358 / 15 ≈ 23.87.`
+  },
+  {
+    id: "N03", round: "Numerical", lang: "EN", tag: "SPVB MT 2023 Mock (Quỹ Paraman)",
+    srcText: "Studocu Vietnam — SPVB MT 2023",
+    srcUrl: "https://www.studocu.vn/vn/document/truong-dai-hoc-ngoai-thuong/marketing-in-international-business/mock-test-suntory-pepsico-vietnam-beverage-management-trainee-2023/139206815",
+    orig: "",
+    en: `If Paraman's fund value ($857m) increased by 15% next year and the percentage invested in Media decreased to 13%, what would be the value of its investment in Media?`,
+    vi: `Nếu giá trị quỹ Paraman ($857 triệu) tăng 15% vào năm sau và tỷ trọng đầu tư vào mảng Media giảm xuống còn 13%, giá trị khoản đầu tư vào Media sẽ là bao nhiêu?`,
+    ans: `<strong>Đáp án: $128,121,500</strong>.<br><em>Lời giải:</em> $857,000,000 × 1.15 × 0.13 = $985,550,000 × 0.13 = $128,121,500.`
+  },
+  {
+    id: "N04", round: "Numerical", lang: "EN", tag: "CPC & Quy đổi tiền tệ (FX)",
+    srcText: "Studocu SPVB 2023 / Easy Quizzz",
+    srcUrl: "https://www.easy-quizzz.com/gb/public-service-aptitude-test/employment-practice-test/civil-services-test/quiz.html",
+    orig: "",
+    en: `An advertiser spends 90 pence on Google clicks one day in February, assuming an FX rate of 1.60 cents to 1 pence. If a Google click in February costs 18 cents, how many clicks did he get?`,
+    vi: `Một nhà quảng cáo chi 90 pence cho Google clicks vào một ngày tháng 2, với tỷ giá 1.60 cents / 1 pence. Nếu giá mỗi click tháng 2 là 18 cents, họ nhận được bao nhiêu lượt click?`,
+    ans: `<strong>Đáp án: 8 clicks</strong>.<br><em>Lời giải:</em> 90 pence × 1.60 = 144 cents → 144 ÷ 18 = 8 clicks.`
+  },
+  {
+    id: "N05", round: "Numerical", lang: "FR", tag: "Tăng giảm kép & Bảng %",
+    srcText: "PsychotechniqueTest.fr (SHL)",
+    srcUrl: "https://psychotechniquetest.fr/shl/",
+    orig: "Q2: Un produit est vendu 80 €. +15 %, puis remise -10 %. | Q8: A (18k→21.6k), B (24k→27.6k), C (15k→18.75k).",
+    en: `1. A product costs €80. Its price rises by 15%, then a 10% discount applies to the new price. Final price?<br>2. Which product had the highest % growth (2024 → 2025)? A: €18,000 → €21,600 | B: €24,000 → €27,600 | C: €15,000 → €18,750`,
+    vi: `1. Một sản phẩm giá €80. Tăng giá 15%, sau đó giảm giá 10% trên giá mới. Giá cuối cùng là bao nhiêu?<br>2. Sản phẩm nào có % tăng trưởng cao nhất (2024 → 2025)? A: €18,000 → €21,600 | B: €24,000 → €27,600 | C: €15,000 → €18,750`,
+    ans: `<strong>Đáp án:</strong> (1) <strong>€82.80</strong> (80 × 1.15 × 0.90 — bẫy: không cộng/trừ thẳng +15% − 10% = +5%!) · (2) <strong>Sản phẩm C (+25%)</strong> so với A (+20%) và B (+15%).`
+  },
+  {
+    id: "N06", round: "Numerical", lang: "ES", tag: "Bài toán thực tế & Chuỗi số",
+    srcText: "Assessment-Training Blog ES",
+    srcUrl: "https://blog.assessment-training.com/es/tests-de-aptitud/pruebas-psicometricas-con-respuestas",
+    orig: "P1: 2, 5, 11, 23, … | P2: $80k → $92k (%?) | P3: 240 km / 3h → 5h? | P4: promedio de 5 números = 18; +30 → nuevo promedio?",
+    en: `1. Next number: <code>2, 5, 11, 23, ?</code><br>2. Monthly sales grew from $80,000 to $92,000. % increase?<br>3. A bus travels 240 km in 3 hrs. At the same speed, distance in 5 hrs?<br>4. Average of 5 numbers is 18. Add a 6th number (30). New average?`,
+    vi: `1. Số tiếp theo: <code>2, 5, 11, 23, ?</code><br>2. Doanh số tăng từ $80,000 lên $92,000. Tăng bao nhiêu %?<br>3. Xe buýt đi 240 km trong 3 giờ. Cùng vận tốc, 5 giờ đi được bao nhiêu km?<br>4. Trung bình của 5 số là 18. Thêm số thứ 6 là 30. Trung bình mới là bao nhiêu?`,
+    ans: `<strong>Đáp án:</strong> (1) <strong>47</strong> (2n + 1) · (2) <strong>15%</strong> (12k/80k) · (3) <strong>400 km</strong> (80 km/h × 5) · (4) <strong>20</strong> ((90 + 30) / 6).`
+  },
+  {
+    id: "N07", round: "Numerical", lang: "DE", tag: "Đọc bảng nhiều bước (Học phí)",
+    srcText: "JobTestPrep DE",
+    srcUrl: "https://www.jobtestprep.de/shl-test-kostenlos",
+    orig: "Full MA/MSc fee = €12,500; DE students pay 75%. Geschichte: 2,000 (95% DE); Literatur: 1,300 (90% DE); Philosophie: 300 (99% DE). Rise 20% for DE only.",
+    en: `Full MA/MSc tuition = €12,500. Domestic (DE) students pay 75% of full fee. Counts:<br>• History: 2,000 students (95% DE)<br>• Literature: 1,300 students (90% DE)<br>• Philosophy: 300 students (99% DE)<br>If tuition increases 20% for DE students only (after the 75% rate), by how much do total fees rise?`,
+    vi: `Học phí gốc MA/MSc = €12,500. Sinh viên nội địa (DE) đóng 75% học phí gốc. Số lượng:<br>• Sử học: 2,000 SV (95% DE)<br>• Văn học: 1,300 SV (90% DE)<br>• Triết học: 300 SV (99% DE)<br>Nếu học phí tăng thêm 20% chỉ riêng với nhóm DE (sau mức giảm còn 75%), tổng học phí tăng thêm bao nhiêu?`,
+    ans: `<strong>Đáp án: €6,313,125</strong>.<br><em>Lời giải:</em> Tăng/SV = €12,500 × 0.75 × 0.20 = €1,875. Tổng SV DE = 1,900 + 1,170 + 297 = 3,367. Tổng tăng = 3,367 × €1,875 = €6,313,125.`
+  },
+  {
+    id: "N08", round: "Numerical", lang: "JA", tag: "Tamatebako — Thị phần & Tăng trưởng",
+    srcText: "Noah's Ark (Tamatebako Graph Guide)",
+    srcUrl: "https://noahs-ark.co.jp/tamatebako-graph/",
+    orig: "① A社 9,642千台 / 全体 32,050千台 | ② 2022: 480,250百万円 → 2023: 552,380百万円",
+    en: `<strong>Ex 1 (Market share):</strong> Company A shipped 9,642 thousand smartphones; total smartphone market was 32,050 thousand. Nearest share?<br><strong>Ex 2 (YoY growth):</strong> Sales rose from 480,250 million yen (2022) to 552,380 million yen (2023). Nearest growth rate?`,
+    vi: `<strong>Bài 1 (Thị phần):</strong> Công ty A bán 9,642 nghìn máy smartphone; tổng thị trường smartphone là 32,050 nghìn. Thị phần gần nhất?<br><strong>Bài 2 (Tăng trưởng YoY):</strong> Doanh thu tăng từ 480,250 triệu yên (2022) lên 552,380 triệu yên (2023). Tốc độ tăng trưởng gần nhất?`,
+    ans: `<strong>Đáp án:</strong> (1) <strong>30.1%</strong> (nhẩm nhanh: 9,600 ÷ 32,000 = 30%). · (2) <strong>+15.0%</strong> (10% của 48 vạn = 4.8; 5% = 2.4; cộng lại 7.2 ≈ 55.2 − 48).`
+  },
+  {
+    id: "N09", round: "Numerical", lang: "JA", tag: "Tamatebako — Bẫy đơn vị & Biên LN",
+    srcText: "Noah's Ark (Tamatebako Graph Guide)",
+    srcUrl: "https://noahs-ark.co.jp/tamatebako-graph/",
+    orig: "④ 売上 2,250万円 ÷ 9,000人 | ⑤ A社(売上2,000/営業利160) vs B社(売上1,500/営業利150) | ⑦ 和食(80,32分), 洋食(60,28分), 中華(90,36分)",
+    en: `<strong>Ex 4 (Unit trap):</strong> Sales = 22.5 million yen (2,250 万円); Customers = 9,000. Avg spend per customer?<br><strong>Ex 5 (Margin gap):</strong> Compare operating margin of A (Sales 2,000 / OP 160) vs B (Sales 1,500 / OP 150).<br><strong>Ex 7 (Weighted avg):</strong> Avg delivery time across Japanese (80 orders, 32 min), Western (60, 28 min), Chinese (90, 36 min)?`,
+    vi: `<strong>Bài 4 (Bẫy đơn vị):</strong> Doanh thu = 2,250 vạn yên; Số khách = 9,000 người. Chi tiêu trung bình mỗi khách?<br><strong>Bài 5 (Chênh lệch biên LN):</strong> So sánh biên lợi nhuận hoạt động của A (DT 2,000 / LN 160) và B (DT 1,500 / LN 150).<br><strong>Bài 7 (TB có trọng số):</strong> Thời gian giao hàng trung bình: Món Nhật (80 đơn, 32′), Âu (60, 28′), Hoa (90, 36′)?`,
+    ans: `<strong>Đáp án:</strong><br>• Ex 4: <strong>2,500 yên</strong> (22,500,000 ÷ 9,000).<br>• Ex 5: <strong>B cao hơn 2.0 điểm phần trăm</strong> (B = 10.0%, A = 8.0%).<br>• Ex 7: <strong>32.5 phút</strong> = (2560 + 1680 + 3240) / 230.`
+  },
+  {
+    id: "N10", round: "Numerical", lang: "JA", tag: "Tamatebako — Điền bảng (表の穴埋め)",
+    srcText: "Noah's Ark Japan (Suntory Guide)",
+    srcUrl: "https://noahs-ark.co.jp/suntory-test/",
+    orig: "A:160坪/8,960万円/2分 | B:110坪/5,720万円/4分 | C:100坪/5,000万円/5分 | D:120坪/？/8分 | E:130坪/5,200万円/10分",
+    en: `Find the missing land price (<code>?</code>):
+    <div class="table-wrap"><table><tr><th>Plot</th><th>Area (tsubo)</th><th>Price (10k yen)</th><th>Walk (min)</th></tr>
+    <tr><td>A</td><td>160</td><td>8,960</td><td>2</td></tr>
+    <tr><td>B</td><td>110</td><td>5,720</td><td>4</td></tr>
+    <tr><td>C</td><td>100</td><td>5,000</td><td>5</td></tr>
+    <tr><td>D</td><td>120</td><td><strong>?</strong></td><td>8</td></tr>
+    <tr><td>E</td><td>130</td><td>5,200</td><td>10</td></tr></table></div>`,
+    vi: `Tìm giá đất còn thiếu (<code>?</code>) dựa vào quy luật diện tích (坪), giá (vạn yên) và số phút đi bộ đến ga (xem bảng bên trái).`,
+    ans: `<strong>Đáp án tính toán: 5,280 vạn yên</strong>.<br><em>Quy luật:</em> Tính đơn giá/坪: A = 56 (2′), B = 52 (4′), C = 50 (5′), E = 40 (10′). Mỗi phút đi bộ tăng thêm làm đơn giá giảm <strong>2 vạn yên/坪</strong>. Tại 8′ → 50 − 2×3 = 44 vạn/坪 → 120 × 44 = <strong>5,280 vạn yên</strong>.`
+  },
+  {
+    id: "N11", round: "Numerical", lang: "ZH", tag: "Mẹo ước lượng nhanh (资料分析)",
+    srcText: "CNBlogs (行测资料分析)",
+    srcUrl: "https://www.cnblogs.com/fzz9/p/8504812.html",
+    orig: "(21810 - 15781) / 15781",
+    en: `Fast mental estimation without calculator: calculate the growth rate <code>(21,810 − 15,781) / 15,781</code>.`,
+    vi: `Kỹ thuật nhẩm nhanh khi không kịp bấm máy: tính tốc độ tăng trưởng <code>(21,810 − 15,781) / 15,781</code>.`,
+    ans: `<strong>Đáp án xấp xỉ: ≈ 37.5%</strong> (chính xác: 38.2%).<br><em>Mẹo:</em> Tử số = 6,029 ≈ 6,000; mẫu số ≈ 16,000 → 6/16 = 3/8 = <strong>37.5%</strong>.`
+  },
+  {
+    id: "N12", round: "Numerical", lang: "ID", tag: "Tỷ lệ nghịch, % ngược & Chia tỷ lệ",
+    srcText: "Dealls & Scribd Indonesia",
+    srcUrl: "https://dealls.com/pengembangan-karir/smart-gma-numerical",
+    orig: "1) 80 sapi 4 hari → 160 sapi? | 2) Turun 15% jadi Rp340.000 → harga awal? | 3) Rasio 3:2, jumlah Rp250.000 → Ani? | 4) 98, 80, 64, 50, ?",
+    en: `1. 80 cows eat a field's grass in 4 days. How many days for 160 cows?<br>2. Price drops 15% to Rp340,000. What was the original price?<br>3. Ani and Budi share Rp250,000 in a 3:2 ratio. How much does Ani get?<br>4. Next number: <code>98, 80, 64, 50, ?</code>`,
+    vi: `1. 80 con bò ăn hết cỏ một cánh đồng trong 4 ngày. Hỏi 160 con bò mất mấy ngày?<br>2. Giá một món hàng giảm 15% còn Rp340,000. Hỏi giá gốc ban đầu?<br>3. Ani và Budi chia nhau Rp250,000 theo tỷ lệ 3:2. Ani được bao nhiêu?<br>4. Tìm số tiếp theo: <code>98, 80, 64, 50, ?</code>`,
+    ans: `<strong>Đáp án:</strong> (1) <strong>2 ngày</strong> (tỷ lệ nghịch: gấp đôi bò → nửa thời gian) · (2) <strong>Rp400,000</strong> (340,000 ÷ 0.85) · (3) <strong>Rp150,000</strong> (3/5 × 250,000) · (4) <strong>38</strong> (hiệu lần lượt −18, −16, −14, −12).`
+  },
+  {
+    id: "N13", round: "Numerical", lang: "KO", tag: "Công thức cốt lõi (GSAT 자료해석)",
+    srcText: "Linkareer GSAT",
+    srcUrl: "https://community.linkareer.com/employment_data/4944562",
+    orig: "증가율 = (신규 − 기존) / 기존 × 100 | 비중 = 부분 / 전체 × 100",
+    en: `Core speed-drill formulas tested in Korean corporate aptitude (GSAT / L-TAB):<br>• Growth rate: <code>(New − Old) / Old × 100</code> (e.g., 100 → 120 = +20%)<br>• Share of total: <code>Part / Total × 100</code> (e.g., 90 / 300 = 30%)`,
+    vi: `Bộ công thức bắt buộc thuộc lòng (GSAT / L-TAB / TesTalents):<br>• Tỷ lệ tăng trưởng: <code>(Mới − Cũ) / Cũ × 100</code><br>• Tỷ trọng: <code>Thành phần / Tổng × 100</code><br><em>Gợi ý:</em> Dùng mẹo so sánh phân số nhanh thay vì chia tay chi tiết.`
+  },
+
+  // ==================== ROUND 3: FORCED CHOICE & SJT ====================
+  {
+    id: "F01", round: "Forced", lang: "EN", tag: "SJT — The PepsiCo Way (Most / Least)",
+    srcText: "PracticeAptitudeTests (PepsiCo SJT)",
+    srcUrl: "https://www.practiceaptitudetests.com/top-employer-profiles/pepsico-assessments/",
+    orig: "",
+    en: `<strong>Scenario (Voice opinions fearlessly / Act as owners):</strong> A manager's promoted campaign came in well below forecast. She presents Thursday and doesn't know yet; you know why the gap arose.<ol class="options-list" type="A"><li>Send the figures today with no commentary.</li><li>Put the figures in Thursday's pack and send a heads-up today.</li><li>Ask your own manager to deliver the figures instead.</li><li>Go to her today with the figures, the explanation, and an offer to help prepare Thursday's presentation.</li></ol>Choose <strong>MOST effective</strong> and <strong>LEAST effective</strong>.`,
+    vi: `<strong>Tình huống (Chủ động &amp; Nói thẳng — The PepsiCo Way):</strong> Một chiến dịch khuyến mãi của quản lý khác đạt kết quả thấp hơn nhiều so với dự báo. Thứ Năm chị ấy sẽ thuyết trình và chưa biết số liệu; bạn nắm rõ nguyên nhân hụt số.<ol class="options-list" type="A"><li>Gửi số liệu hôm nay nhưng không giải thích gì.</li><li>Đưa số vào slide thứ Năm và báo trước ngắn gọn hôm nay.</li><li>Nhờ sếp của bạn đi báo số liệu thay.</li><li>Gặp trực tiếp chị ấy hôm nay kèm số liệu, giải thích nguyên nhân và đề nghị hỗ trợ chuẩn bị bài thuyết trình thứ Năm.</li></ol>Chọn phương án <strong>Hiệu quả NHẤT</strong> và <strong>Kém hiệu quả NHẤT</strong>.`,
+    ans: `<strong>Đáp án:</strong> <strong>MOST = D</strong> (chủ động sở hữu vấn đề, minh bạch và hỗ trợ đồng nghiệp kịp thời) · <strong>LEAST = C</strong> (đẩy trách nhiệm, tránh đối thoại trực tiếp).`
+  },
+  {
+    id: "F02", round: "Forced", lang: "ZH", tag: "Forced Choice 4-chọn-2 (DISC)",
+    srcText: "Xinlixue DISC",
+    srcUrl: "https://www.xinlixue.cn/wb/archives/DISC.html",
+    orig: "1 肯定：自信，极少犹豫或者动摇 | 2 无拘无束：不喜欢预先计划 | 3 羞涩：安静，不善于交谈 | 4 有时间性：生活处事依靠时间表",
+    en: `<strong>Group 1 (Choose MOST like you &amp; LEAST like you):</strong><ol class="options-list"><li>Assertive: Confident, rarely hesitates or wavers (D)</li><li>Unconstrained: Dislikes strict advance plans or being boxed in (I)</li><li>Reserved: Quiet, does not talk much with strangers (S)</li><li>Time-driven: Works strictly by schedule, dislikes disruptions (C)</li></ol>`,
+    vi: `<strong>Nhóm 1 (Chọn Giống bạn NHẤT &amp; Khác bạn NHẤT):</strong><ol class="options-list"><li>Quyết đoán: Tự tin, ít do dự hay dao động (D)</li><li>Tự do: Không thích bị gò bó bởi kế hoạch định sẵn (I)</li><li>Trầm lặng: Ít nói, ngại giao tiếp ồn ào (S)</li><li>Kỷ luật thời gian: Làm việc theo lịch biểu, không thích bị phá vỡ kế hoạch (C)</li></ol>`,
+    ans: `<strong>Mẹo trả lời SPVB MT Round 3:</strong> Không có đáp án "đúng/sai", nhưng hệ thống thường đo <strong>tính nhất quán (consistency)</strong> giữa 25 nhóm câu hỏi. Hãy xác định trước 2–3 nét tính cách chủ đạo của bản thân (vd: thiên về hành động, cẩn trọng dữ liệu, hợp tác) và giữ vững nhất quán suốt 25 nhóm!`
+  },
+  {
+    id: "F03", round: "Forced", lang: "ZH", tag: "Forced Choice 4-chọn-2 (DISC)",
+    srcText: "Xinlixue DISC",
+    srcUrl: "https://www.xinlixue.cn/wb/archives/DISC.html",
+    orig: "1 勇敢：敢于冒险 | 2 体贴：待人得体，有耐心 | 3 注意细节：观察入微，有条不紊 | 4 可爱：开心，充满乐趣",
+    en: `<strong>Group 2 (Choose MOST like you &amp; LEAST like you):</strong><ol class="options-list"><li>Bold: Willing to take calculated risks, fearless (D)</li><li>Considerate: Tactful, patient with others (S)</li><li>Detail-oriented: Observant, methodical, structured (C)</li><li>Cheerful: Fun to be around, energetic (I)</li></ol>`,
+    vi: `<strong>Nhóm 2 (Chọn Giống bạn NHẤT &amp; Khác bạn NHẤT):</strong><ol class="options-list"><li>Mạnh dạn: Dám chấp nhận rủi ro, không ngại thử thách (D)</li><li>Chu đáo: Cư xử khéo léo, kiên nhẫn với người khác (S)</li><li>Tỉ mỉ: Quan sát chi tiết, làm việc có trật tự (C)</li><li>Vui vẻ: Hòa đồng, mang lại năng lượng tích cực (I)</li></ol>`,
+    ans: `<strong>Gợi ý định hướng MT:</strong> Đừng chọn cực đoan kiểu "không bao giờ cẩn trọng" hoặc "không bao giờ lắng nghe người khác". Cân bằng hợp lý giữa <em>thực thi nhanh + dựa trên dữ liệu + hợp tác nhóm</em>.`
+  },
+  {
+    id: "F04", round: "Forced", lang: "ID", tag: "Forced Choice cặp A/B (EPPS)",
+    srcText: "Scribd EPPS",
+    srcUrl: "https://id.scribd.com/document/642133175/EPPS-Soal",
+    orig: "Q6: A. memecahkan teka-teki sulit | B. mengikuti petunjuk & harapan orang lain. Q8: A. merencanakan detail pekerjaan | B. mengikuti petunjuk.",
+    en: `<strong>Pair 1:</strong> A) I like solving puzzles and problems that are hard for others. vs. B) I like following instructions and doing what others expect of me.<br><strong>Pair 2:</strong> A) I habitually plan and organize every detail of my work. vs. B) I like following instructions and doing what others expect of me.`,
+    vi: `<strong>Cặp 1:</strong> A) Tôi thích giải quyết những bài toán khó mà người khác gặp vướng. vs. B) Tôi thích làm theo chỉ dẫn và kỳ vọng của người khác.<br><strong>Cặp 2:</strong> A) Tôi có thói quen lập kế hoạch và sắp xếp chi tiết mọi công việc. vs. B) Tôi thích làm theo chỉ dẫn và kỳ vọng của người khác.`,
+    ans: `<strong>Lưu ý:</strong> Bài EPPS thường lặp lại ~15 cặp câu hỏi để kiểm tra điểm trung thực/nhất quán. Nếu bạn chọn nhất quán (ví dụ ưu tiên giải quyết vấn đề khó &amp; chủ động lập kế hoạch), điểm hồ sơ tính cách sẽ đáng tin cậy hơn.`
+  },
+  {
+    id: "F05", round: "Forced", lang: "KO", tag: "Cấu trúc 4-chọn-2 (DCAT)",
+    srcText: "Doosan DCAT Sample",
+    srcUrl: "https://career.doosan.com/front/layerpop/dcat2.jsp",
+    orig: "A, B, C, D 4개의 문항들을 비교하여 상대적으로 자신의 성격과 가장 가까운 문항 '하나'와 가장 거리가 먼 문항 '하나'를 선택하셔야 합니다.",
+    en: `Standard Korean corporate instruction identical to SPVB MT 2027 Round 3: "Compare statements A, B, C, and D, and select the <strong>one</strong> statement closest to your personality and the <strong>one</strong> farthest from your personality."`,
+    vi: `Hướng dẫn chuẩn bài kiểm tra tính cách Hàn Quốc (trùng khớp 100% cơ chế Round 3 của SPVB MT 2027): "So sánh 4 phát biểu A, B, C, D và chọn <strong>1 câu gần với tính cách của bạn nhất</strong> và <strong>1 câu xa nhất</strong>."`,
+    ans: `<strong>Chiến thuật 30 phút cho 25 nhóm (~72 giây/nhóm):</strong> Đọc nhanh cả 4 ý, chọn ngay câu tự nhiên nhất (Most) và câu trái ngược nhất (Least) — đừng sửa đi sửa lại quá nhiều vì phản xạ đầu tiên thường nhất quán nhất!`
+  }
+];
+
+let timerInt = null;
+let timeLeft = 45;
+
+function formatTime(sec) {
+  const m = String(Math.floor(sec / 60)).padStart(2, '0');
+  const s = String(sec % 60).padStart(2, '0');
+  return `${m}:${s}`;
+}
+
+function startTimer(sec) {
+  stopTimer();
+  timeLeft = sec;
+  const el = document.getElementById('timerDisplay');
+  el.textContent = formatTime(timeLeft);
+  el.classList.remove('warn');
+  timerInt = setInterval(() => {
+    timeLeft--;
+    el.textContent = formatTime(Math.max(0, timeLeft));
+    if (timeLeft <= 10) el.classList.add('warn');
+    if (timeLeft <= 0) stopTimer();
+  }, 1000);
+}
+
+function stopTimer() {
+  if (timerInt) { clearInterval(timerInt); timerInt = null; }
+}
+
+function toggleAnswer(id) {
+  document.getElementById(`ans-${id}`).classList.toggle('show');
+}
+
+function toggleAllAnswers(show) {
+  document.querySelectorAll('.ans-panel').forEach(p => {
+    p.classList.toggle('show', show);
+  });
+}
+
+function renderCards() {
+  const r = document.getElementById('roundFilter').value;
+  const l = document.getElementById('langFilter').value;
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  const filtered = QUESTIONS.filter(item => {
+    if (r !== 'ALL' && item.round !== r) return false;
+    if (l !== 'ALL' && item.lang !== l) return false;
+    if (q) {
+      const hay = (item.id + ' ' + item.tag + ' ' + item.en + ' ' + item.vi + ' ' + item.orig + ' ' + item.ans).toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  document.getElementById('countBanner').textContent = `Đang hiển thị ${filtered.length} / ${QUESTIONS.length} bộ câu hỏi mẫu song ngữ`;
+  const html = filtered.map(item => `
+    <div class="q-card">
+      <div class="q-head">
+        <div class="tags">
+          <span class="tag tag-round">${item.id} · ${item.round}</span>
+          <span class="tag tag-lang">${item.lang}</span>
+          <span class="tag tag-src">${item.tag}</span>
+        </div>
+        <a class="src-link" href="${item.srcUrl}" target="_blank">Nguồn: ${item.srcText} ↗</a>
+      </div>
+      ${item.orig ? `<div class="orig-box"><strong>Nguyên văn (${item.lang}):</strong> ${item.orig}</div>` : ''}
+      <div class="bilingual">
+        <div class="col-en"><div class="lang-label">English</div>${item.en}</div>
+        <div class="col-vi"><div class="lang-label">Tiếng Việt</div>${item.vi}</div>
+      </div>
+      <button class="ans-toggle" onclick="toggleAnswer('${item.id}')">Xem / Ẩn Đáp án &amp; Lời giải</button>
+      <div class="ans-panel" id="ans-${item.id}">${item.ans}</div>
+    </div>
+  `).join('');
+  document.getElementById('cardsContainer').innerHTML = html || `<p style="color:var(--muted); text-align:center; padding:30px;">Không tìm thấy câu hỏi phù hợp bộ lọc.</p>`;
+}
+
+renderCards();
+</script>
+</body>
+</html>
